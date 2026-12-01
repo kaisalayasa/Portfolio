@@ -22,6 +22,18 @@
         var base = '%BASE_URL%', p = location.pathname
         var home = p === base || p === base + 'index.html' || p + '/' === base
         if (home && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-loading')
+        // Start the intro only once a frame is on screen, so a slow first paint can't skip the opening words.
+        var start = function () { d.classList.remove('intro-hold') }
+        d.classList.add('intro-hold')
+        try {
+          if (PerformanceObserver.supportedEntryTypes.indexOf('paint') < 0) throw 0
+          new PerformanceObserver(function (list, o) {
+            if (list.getEntriesByName('first-contentful-paint').length) { o.disconnect(); start() }
+          }).observe({ type: 'paint', buffered: true })
+        } catch (e) { start() }
+        // The prerendered HTML is English: hidden for Japanese visitors until main.tsx has re-rendered it.
+        if (l === 'ja') d.classList.add('await-ja')
+        setTimeout(function () { d.classList.remove('intro-hold', 'await-ja') }, 4000)
       })()
     </script>
     <style>
@@ -43,6 +55,8 @@
       }
       @keyframes stamp { from { transform: scale(1.9) rotate(-18deg) } to { transform: scale(1) rotate(-6deg) } }
       @keyframes ink { 0% { opacity: .55; transform: scale(.8) } 100% { opacity: 0; transform: scale(1.9) } }
+      .intro-hold :is(.reveal-word, .hero-fade, #boot-loader, #boot-loader *) { animation-play-state: paused !important }
+      .await-ja #root { visibility: hidden }
     </style>
   </head>
   <body>

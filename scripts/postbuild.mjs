@@ -9,13 +9,14 @@ import { profile } from '../src/content/profile.ts'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
 // First paint needs only HTML + CSS, so JS (hydration) starts at first contentful paint; a timer covers background tabs.
+// Japanese visitors see nothing until JS has rendered (index.html hides the English HTML), so theirs starts right away.
 function deferScripts(html) {
   const preloads = [...html.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"[^>]*>\s*/g)]
   const entry = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>\s*/)
   if (!entry) return html
   for (const [tag] of preloads) html = html.replace(tag, '')
   html = html.replace(entry[0], '')
-  const boot = `<script type="module">let s=0;const go=()=>{if(s++)return;for(const h of ${JSON.stringify(preloads.map((m) => m[1]))}){const l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.append(l)}import(${JSON.stringify(entry[1])})};try{new PerformanceObserver((l,o)=>{if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();setTimeout(go)}}).observe({type:'paint',buffered:true})}catch{go()}setTimeout(go,3000)</script>`
+  const boot = `<script type="module">let s=0;const go=()=>{if(s++)return;for(const h of ${JSON.stringify(preloads.map((m) => m[1]))}){const l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=h;document.head.append(l)}import(${JSON.stringify(entry[1])})};if(document.documentElement.lang==='ja')go();try{new PerformanceObserver((l,o)=>{if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();setTimeout(go)}}).observe({type:'paint',buffered:true})}catch{go()}setTimeout(go,3000)</script>`
   return html.replace('</body>', () => boot + '\n  </body>')
 }
 

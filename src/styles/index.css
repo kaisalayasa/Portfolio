@@ -387,9 +387,8 @@ html.has-cursor textarea {
 /* ───────────────────────── Hero ───────────────────────── */
 .reveal-word {
   display: inline-block;
-  /* 97%, not 100%+: a hairline of each word box is inside the mask on the first frame, so the
-     headline registers at first paint (fast LCP) while the reveal looks identical. */
-  transform: translateY(97%);
+  /* Past 100% so nothing peeks into the mask: it extends 0.08em below the word, and tall glyphs overshoot their line box. */
+  transform: translateY(130%);
   animation: word-rise 0.95s var(--ease-out-expo) forwards;
   animation-delay: calc(var(--i, 0) * 70ms + 120ms);
 }

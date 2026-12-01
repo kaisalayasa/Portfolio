@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 
 // Latin fonts are critical; Japanese/Arabic load after the page's load event.
@@ -27,5 +28,7 @@ const prerendered = container.dataset.route === here && container.hasChildNodes(
 if (prerendered && document.documentElement.lang !== 'ja') hydrateRoot(container, app)
 else {
   container.textContent = ''
-  createRoot(container).render(app)
+  const root = createRoot(container)
+  flushSync(() => root.render(app))
+  document.documentElement.classList.remove('await-ja')
 }
