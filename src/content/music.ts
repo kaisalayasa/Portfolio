@@ -25,8 +25,8 @@ export const performances: Performance[] = [
   },
   {
     id: 'friends-band',
-    title: { en: 'With a friend’s band', ja: '友人のバンドで' },
-    venue: { en: 'Jazz Room, Earlham CVPA', ja: 'アーラム大学CVPA ジャズルーム' },
+    title: { en: 'With my friends', ja: '友人たちと' },
+    venue: { en: 'Jazz Room, Earlham College Center for Visual and Performing Arts', ja: 'アーラム大学 視覚・舞台芸術センター（CVPA） ジャズルーム' },
     role: LEAD,
     thumbnail: 'media/music/friends-band.jpg',
     video: 'media/music/friends-band.mp4',

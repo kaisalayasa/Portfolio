@@ -18,7 +18,7 @@ export const experience: Experience[] = [
         en: 'Shaped the product direction through market research, user interviews, and client meetings, using Recruit Works Institute and Indeed Hiring Lab data.',
         ja: '市場調査、ユーザーインタビュー、クライアントとの打ち合わせを通じてプロダクトの方向性を固め、リクルートワークス研究所とIndeed Hiring Labのデータを活用しました。',
       },
-      { en: 'Ran A/B tests with 7 employers to validate hypotheses, then iterated on feedback and data.', ja: '7社の企業とA/Bテストを行って仮説を検証し、フィードバックとデータをもとに改善を重ねました。' },
+      { en: 'Validated hypotheses with 7 employers, then iterated on feedback and data.', ja: '7社の企業と仮説検証を行い、フィードバックとデータをもとに改善を重ねました。' },
       {
         en: 'Took an AI-first approach: designed the Python backend around the OpenAI API, built with Claude Code, and led the React frontend.',
         ja: 'AIファーストで開発：OpenAI APIを軸にPythonバックエンドを設計し、Claude Codeを使ってReactのフロントエンドを主導しました。',

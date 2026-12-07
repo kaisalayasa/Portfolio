@@ -32,12 +32,6 @@ function School({ e }: { e: Edu }) {
           <h3 className="mt-2 font-display text-3xl leading-none md:text-4xl">{r(e.school)}</h3>
           <p className="mt-2 text-muted">{r(e.program)}</p>
         </div>
-        {e.gpa && (
-          <div className="shrink-0 text-right">
-            <p className="font-display text-4xl leading-none text-accent md:text-5xl">{e.gpa}</p>
-            <p className="kicker mt-1.5">{t('education.gpa')}</p>
-          </div>
-        )}
       </div>
 
       {e.bullets && (

@@ -43,7 +43,7 @@ export const profile = {
     pdf: 'resume/Qais_Alayasa_Resume.pdf',
     preview: 'resume/resume-preview.png',
     swe: { pdf: 'resume/Qais_Alayasa_SWE_Resume.pdf', preview: 'resume/resume-preview-swe.png' },
-    lastUpdated: '2026-09',
+    lastUpdated: '2026-12',
   },
   skills: {
     strongest: ['JavaScript', 'TypeScript', 'React', 'Node.js', 'Python', 'SQL', 'Git/GitHub'],

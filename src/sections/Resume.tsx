@@ -70,6 +70,9 @@ function Switch({ active, onChange }: { active: Variant; onChange: (v: Variant) 
   )
 }
 
+/** Keeps a "·" on the same line as the words after it. */
+const NBSP = ' '
+
 function Glance() {
   const { t, r } = useI18n()
   const { skills } = profile
@@ -80,12 +83,10 @@ function Glance() {
         <h3 className="kicker mb-3 text-accent">{t('resume.education')}</h3>
         <ul className="space-y-3">
           {education.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <span>
-                <span className="font-medium">{r(e.school)}</span> <span className="text-muted">· {r(e.program)}</span>
-                {e.gpa && <span className="text-muted"> · GPA {e.gpa}</span>}
-              </span>
-              <span className="font-mono text-xs text-muted">{r(e.dates)}</span>
+            <li key={e.id}>
+              <span className="font-medium">{r(e.school)}</span> <span className="text-muted">·{NBSP}{r(e.program)}</span>
+              {e.gpa && <span className="text-muted"> ·{NBSP}GPA{NBSP}{e.gpa}</span>}
+              <span className="block font-mono text-xs text-muted">{r(e.dates)}</span>
             </li>
           ))}
         </ul>
@@ -94,11 +95,9 @@ function Glance() {
         <h3 className="kicker mb-3 text-accent">{t('resume.experience')}</h3>
         <ul className="space-y-3">
           {experience.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <span>
-                <span className="font-medium">{r(e.role)}</span> <span className="text-muted">· {r(e.org)}</span>
-              </span>
-              <span className="font-mono text-xs text-muted">{r(e.dates)}</span>
+            <li key={e.id}>
+              <span className="font-medium">{r(e.role)}</span> <span className="text-muted">·{NBSP}{r(e.org)}</span>
+              <span className="block font-mono text-xs text-muted">{r(e.dates)}</span>
             </li>
           ))}
         </ul>

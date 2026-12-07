@@ -323,6 +323,10 @@ html.has-cursor input,
 html.has-cursor textarea {
   cursor: text;
 }
+/* A full-screen video is the only thing painted, so the drawn cursor can't show there: use the native one. */
+html.has-cursor :fullscreen {
+  cursor: auto;
+}
 
 /* Prose for case studies */
 .prose-cs {
